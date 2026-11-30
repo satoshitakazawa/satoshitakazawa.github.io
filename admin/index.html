@@ -38,15 +38,28 @@
 <body>
   <main>
     <h1>ポートフォリオの編集</h1>
-    <p class="intro">GitHub でログインし、<code>satoshitakazawa.github.io</code> の <code>main</code> を開いてください。編集画面で「Save」を押すと、変更が公開サイトに反映されます。</p>
+    <p class="intro">Personal Works に画像やターンテーブルを追加できます。</p>
     <nav class="actions" aria-label="サイト管理">
-      <a class="open" href="https://app.pagescms.org/">編集画面を開く <span aria-hidden="true">↗</span></a>
+      <a class="open" href="https://app.pagescms.org/satoshitakazawa/satoshitakazawa.github.io/main/file/works">作品ギャラリーを編集 <span aria-hidden="true">↗</span></a>
+      <a href="https://app.pagescms.org/">サイト全体を編集</a>
       <a href="../">公開サイトを見る</a>
     </nav>
+    <section aria-labelledby="import-works">
+      <h2 id="import-works">PCからまとめて追加</h2>
+      <ol>
+        <li>作品ギャラリーを開き、「作品」に1件追加します。</li>
+        <li>「画像・MP4をまとめて追加」の <strong>Upload</strong> を押し、PCの画像やMP4を複数選びます。作品名を一度入力すると、選んだカットすべてに使えます。</li>
+        <li>ファイルをドラッグして上映順に並べ、<strong>Save</strong> を押します。ギャラリーでは各カットが1枠ずつ並び、MP4は開くとループ再生できます。</li>
+      </ol>
+      <details>
+        <summary>大きいMP4を追加する</summary>
+        <p>容量の大きい動画は、<a href="https://github.com/satoshitakazawa/satoshitakazawa.github.io/upload/main/uploads" target="_blank" rel="noopener">GitHubのアップロード画面</a>にまとめてドラッグし、<strong>Commit changes</strong> で保存できます（1ファイル25 MiBまで）。作品ギャラリーに戻り、<strong>Select</strong> で保存したファイルを選んで <strong>Save</strong> を押してください。</p>
+      </details>
+    </section>
     <section aria-labelledby="edit-areas">
-      <h2 id="edit-areas">編集したい場所</h2>
+      <h2 id="edit-areas">ほかの編集項目</h2>
       <dl>
-        <div class="row"><dt>作品ギャラリー</dt><dd>「作品」に画像を追加するだけで掲載できます。作品名を省略するとファイル名が表示されます。作品の順番、列数、縦横比、画像の切り抜き方も変更できます。</dd></div>
+        <div class="row"><dt>ギャラリーのレイアウト</dt><dd>作品ギャラリーで列数、枠の縦横比、画像の切り抜き方を変更できます。</dd></div>
         <div class="row"><dt>ナビ・トップ・プロフィール</dt><dd>メニューの表示名とリンク先、名前や肩書き、デモリールのURL、連絡先を変更できます。</dd></div>
         <div class="row"><dt>経歴・学歴・ツール</dt><dd>スタジオごとに担当作品や担当内容を追加できます。</dd></div>
         <div class="row"><dt>追加セクション</dt><dd>フッターの手前に見出しを追加し、その下に文章、画像、動画を好きな順に並べられます。</dd></div>
@@ -55,7 +68,7 @@
     <details>
       <summary>初回の GitHub 接続</summary>
       <ol>
-        <li>「編集画面を開く」から Pages CMS に進み、サイトのオーナーの GitHub アカウントでサインインします。</li>
+        <li>「サイト全体を編集」から Pages CMS に進み、サイトのオーナーの GitHub アカウントでサインインします。</li>
         <li>GitHub のインストール画面で「Only select repositories」を選び、<code>satoshitakazawa.github.io</code> を指定します。</li>
         <li>Pages CMS で同じリポジトリの <code>main</code> を開き、左のメニューから編集したい場所を選びます。</li>
       </ol>
