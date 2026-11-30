@@ -419,14 +419,34 @@
   .work { overflow: hidden; }
   .gallery { margin-right: -2px; }
   .gallery .tile.wide { grid-column: span var(--wide-span, 2); aspect-ratio: calc(var(--tile-ratio, 1) * var(--wide-span, 2)); }
-  /* Images: full color, subtle zoom on hover */
-  .tile img {
+  .tile :is(img, video) {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: var(--tile-fit, cover);
     transition: transform .4s cubic-bezier(.2,.7,.2,1);
   }
-  .tile:hover img { transform: scale(1.02); }
+  .tile:hover :is(img, video) { transform: scale(1.02); }
+  .tile[data-video] { cursor: pointer; }
+  .tile[data-video]::after {
+    content: '';
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 50%;
+    background: rgba(10,10,10,.8);
+    pointer-events: none;
+  }
+  .tile[data-video]::before {
+    content: '';
+    position: absolute; z-index: 1;
+    top: 22px; right: 22px;
+    border: solid transparent;
+    border-width: 6px 0 6px 9px;
+    border-left-color: white;
+    pointer-events: none;
+  }
   .tile .num { display: none; }
   .tile .overlay {
     position: absolute;
@@ -686,11 +706,16 @@
     border: 2px solid var(--paper);
     background: var(--ink);
   }
-  .lightbox img {
+  .lightbox :is(img, video) {
     max-width: 92vw; max-height: 84vh;
     width: auto; height: auto;
     object-fit: contain;
     display: block;
+  }
+  .lightbox .video-fallback {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: var(--paper); color: var(--ink);
+    font: 500 12px var(--mono); padding: 10px 14px; white-space: nowrap;
   }
   .lightbox .meta {
     position: fixed;
@@ -705,7 +730,7 @@
   }
   .lightbox .meta .t { color: var(--paper); }
   .lightbox .close {
-    position: fixed; top: 20px; right: 24px;
+    position: fixed; top: 20px; right: 24px; z-index: 1;
     background: var(--paper); color: var(--ink); border: 2px solid var(--paper);
     font-family: var(--mono); font-size: 11px;
     font-weight: 700; text-transform: uppercase;
@@ -715,7 +740,7 @@
   }
   .lightbox .close:hover { background: transparent; color: var(--paper); }
   .lightbox .nav {
-    position: fixed; top: 50%; transform: translateY(-50%);
+    position: fixed; top: 50%; transform: translateY(-50%); z-index: 1;
     background: transparent; border: 2px solid var(--paper); color: var(--paper);
     font-family: var(--mono); font-size: 18px; font-weight: 700;
     cursor: pointer; padding: 14px 18px; line-height: 1;
@@ -784,8 +809,8 @@
   .custom-block img { width: auto; max-width: 100%; margin: 0 auto; }
   .custom-block p { white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; }
   .custom-block figcaption { color: var(--ink-dim); padding-top: 8px; white-space: pre-line; }
-  .gallery[data-fit="contain"] .tile:hover img { transform: none; }
+  .gallery[data-fit="contain"] .tile:hover :is(img, video) { transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal-pending, .tile img, .tile .overlay { transition: none; }
+    .reveal-pending, .tile :is(img, video), .tile .overlay { transition: none; }
   }
