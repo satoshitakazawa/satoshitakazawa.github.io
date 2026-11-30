@@ -1,0 +1,200 @@
+media:
+  - name: images
+    label: 画像ライブラリ
+    input: uploads
+    output: /uploads
+    categories: [image]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+components:
+  link:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: '{label}' }
+    fields:
+      - { name: label, label: 表示名, type: string, required: true }
+      - { name: url, label: リンク先, type: string, required: true }
+  image:
+    type: image
+    label: 画像
+    required: true
+    options: { media: images }
+  alt:
+    type: string
+    label: 画像の説明（代替テキスト）
+
+content:
+  - name: works
+    label: 作品ギャラリー
+    type: file
+    path: data/works.json
+    fields:
+      - { name: title, label: 見出し, type: string }
+      - { name: period, label: 表示する年代, type: string }
+      - { name: unit, label: 作品数の単位, type: string }
+      - name: items
+        label: 作品
+        description: 上から順にギャラリーに並びます。
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{index}. {title} · {alt}' }
+        fields:
+          - { name: title, label: 作品名, type: string, required: true }
+          - { name: image, component: image }
+          - { name: alt, component: alt }
+          - { name: wide, label: この作品を横に2列分使って表示, type: boolean, default: false }
+      - name: columns
+        label: デスクトップの列数
+        type: select
+        default: '3'
+        options:
+          values:
+            - { value: '1', label: 1列 }
+            - { value: '2', label: 2列 }
+            - { value: '3', label: 3列 }
+            - { value: '4', label: 4列 }
+      - name: aspect
+        label: 作品タイルの比率
+        type: select
+        default: original
+        options:
+          values:
+            - { value: original, label: 現在のサイト標準 }
+            - { value: square, label: 正方形 }
+            - { value: portrait, label: 縦長 }
+            - { value: landscape, label: 横長 }
+      - name: fit
+        label: 枠内での画像の表示
+        type: select
+        default: cover
+        options:
+          values:
+            - { value: cover, label: 枠いっぱいに切り抜く }
+            - { value: contain, label: 画像全体を収める }
+      - { name: viewLabel, label: 作品を開くリンクの表示名, type: string }
+
+  - name: site
+    label: ナビ・トップ・プロフィール
+    type: file
+    path: data/site.json
+    fields:
+      - name: nav
+        label: メニューのリンク
+        component: link
+        description: 'リンク先には #works、#credits、#about、追加セクションの #ID、メールリンク、または外部URLを指定できます。'
+      - { name: pageTitle, label: ブラウザータブのタイトル, type: string }
+      - { name: brand, label: ナビゲーションのブランド名, type: string }
+      - { name: menuLabel, label: メニューを開くボタン, type: string }
+      - { name: closeLabel, label: 閉じるボタン, type: string }
+      - { name: menuName, label: メニュー下部の名前, type: string }
+      - { name: menuYear, label: メニュー下部の年号, type: string }
+      - { name: heroName, label: トップに表示する名前, type: string }
+      - { name: heroRole, label: トップの肩書き, type: string }
+      - { name: heroStudios, label: トップのスタジオ名, type: string }
+      - { name: reelLabel, label: デモリールのラベル, type: string }
+      - { name: reelYear, label: デモリールの年, type: string }
+      - name: reelUrl
+        label: デモリールの動画URL
+        type: string
+        description: Vimeo または YouTube の動画リンク。限定公開の Vimeo は共有URLをそのまま貼り付けます。
+      - { name: aboutName, label: プロフィールの名前, type: string }
+      - { name: aboutRole, label: プロフィールの肩書き, type: string }
+      - { name: aboutStudios, label: プロフィールのスタジオ名, type: string }
+      - { name: aboutLocations, label: プロフィールの拠点, type: string }
+      - { name: email, label: 連絡先メールアドレス, type: string }
+      - { name: socials, label: プロフィールの外部リンク, component: link }
+      - { name: youtubeChannel, label: YouTube チャンネルのURL, type: string }
+      - { name: youtubeTitle, label: YouTube の見出し, type: string }
+      - name: youtubeVideo
+        label: YouTube の埋め込みURL
+        type: string
+        description: 表示したい動画または再生リストの共有URLを貼り付けます。
+      - { name: footerLeft, label: フッター左の文字, type: string }
+      - { name: footerRight, label: フッター右の文字, type: string }
+      - { name: lightboxCredit, label: 作品を拡大したときのクレジット, type: string }
+
+  - name: experience
+    label: 経歴・学歴・ツール
+    type: file
+    path: data/experience.json
+    fields:
+      - { name: title, label: 経歴の見出し, type: string }
+      - { name: period, label: 表示する期間, type: string }
+      - { name: unit, label: スタジオ数の単位, type: string }
+      - name: jobs
+        label: 職歴
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{studio} · {dates}' }
+        fields:
+          - { name: studio, label: スタジオ名, type: string, required: true }
+          - { name: role, label: 役職, type: string }
+          - { name: dates, label: 在籍期間, type: string }
+          - { name: city, label: 勤務地, type: string }
+          - name: films
+            label: 担当作品
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{title}' }
+            fields:
+              - { name: title, label: 作品名, type: string, required: true }
+              - { name: year, label: 年, type: string }
+              - { name: work, label: 担当内容, type: text }
+      - { name: educationTitle, label: 学歴の見出し, type: string }
+      - name: education
+        label: 学歴
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{school}' }
+        fields:
+          - { name: school, label: 学校名, type: string, required: true }
+          - { name: detail, label: コース・学位・在籍期間, type: string }
+      - { name: toolkitTitle, label: 使用ツールの見出し, type: string }
+      - { name: toolkit, label: 使用ツール, type: text }
+
+  - name: sections
+    label: 追加セクション
+    type: file
+    path: data/sections.json
+    fields:
+      - name: sections
+        label: ページ下部のセクション
+        description: ここで並べた順に、フッターの手前に表示します。
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{title}' }
+        fields:
+          - { name: title, label: セクションの見出し, type: string, required: true }
+          - name: anchor
+            label: リンク用ID
+            type: string
+            description: '例：breakdowns。メニューからリンクするには #breakdowns を指定します。ほかのセクションと違うIDを使ってください。'
+            pattern:
+              regex: '^[a-z][a-z0-9-]*$'
+              message: 半角英小文字で始め、英小文字・数字・ハイフンで入力してください。
+          - name: blocks
+            label: 内容
+            description: 文章・画像・動画を組み合わせ、見せたい順に並べます。
+            type: block
+            blockKey: type
+            list: true
+            blocks:
+              - name: text
+                label: 文章
+                fields:
+                  - { name: text, label: 本文, type: text, required: true }
+              - name: image
+                label: 画像
+                fields:
+                  - { name: image, component: image }
+                  - { name: alt, component: alt }
+                  - { name: caption, label: キャプション, type: string }
+              - name: video
+                label: 動画
+                fields:
+                  - { name: url, label: Vimeo または YouTube の動画URL, type: string, required: true }
+                  - { name: caption, label: キャプション, type: string }
