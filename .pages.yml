@@ -155,7 +155,7 @@ content:
             type: string
             description: '例：breakdowns。メニューからリンクするには #breakdowns を指定します。ほかのセクションと違うIDを使ってください。'
             pattern:
-              regex: '^[a-z][a-z0-9-]*$'
+              regex: '^([a-z][a-z0-9-]*)?$'
               message: 半角英小文字で始め、英小文字・数字・ハイフンで入力してください。
           - name: blocks
             label: 内容
