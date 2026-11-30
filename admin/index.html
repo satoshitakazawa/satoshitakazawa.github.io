@@ -7,16 +7,10 @@
   <meta name="theme-color" content="#f8f8f7">
   <title>ポートフォリオの編集 | Satoshi Takazawa</title>
   <style>
-    @font-face {
-      font-family: Cormorant;
-      src: url("../fonts/f0373aa9-2e0e-491f-9d0d-d09c7df2f0c8.woff2") format("woff2");
-      font-style: normal;
-      font-display: swap;
-    }
     * { box-sizing: border-box; }
     body { margin: 0; background: #f8f8f7; color: #181817; font: 1rem/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; }
     main { width: min(100% - 48px, 860px); margin: 0 auto; padding: clamp(40px, 9vw, 112px) 0 64px; }
-    h1 { margin: 0 0 .36em; font: 400 clamp(4rem, 12vw, 7.5rem)/.94 Cormorant, Georgia, serif; letter-spacing: -.055em; }
+    h1 { margin: 0 0 .6em; font: 500 clamp(2rem, 6vw, 3.75rem)/1.25 "Yu Mincho", "Hiragino Mincho ProN", serif; letter-spacing: -.045em; }
     h2 { margin: 0 0 12px; font-size: 1.1rem; }
     p { margin: 0; }
     a { color: inherit; text-underline-offset: .22em; }
@@ -43,16 +37,16 @@
 </head>
 <body>
   <main>
-    <h1 lang="en">Portfolio editor</h1>
-    <p class="intro">ポートフォリオの編集には GitHub アカウントを使います。編集画面で「Save」を押すと、変更が公開サイトに反映されます。</p>
+    <h1>ポートフォリオの編集</h1>
+    <p class="intro">GitHub でログインし、<code>satoshitakazawa.github.io</code> の <code>main</code> を開いてください。編集画面で「Save」を押すと、変更が公開サイトに反映されます。</p>
     <nav class="actions" aria-label="サイト管理">
-      <a class="open" href="https://app.pagescms.org/github/satoshitakazawa/satoshitakazawa.github.io/main/">編集画面を開く <span aria-hidden="true">↗</span></a>
+      <a class="open" href="https://app.pagescms.org/">編集画面を開く <span aria-hidden="true">↗</span></a>
       <a href="../">公開サイトを見る</a>
     </nav>
     <section aria-labelledby="edit-areas">
       <h2 id="edit-areas">編集したい場所</h2>
       <dl>
-        <div class="row"><dt>作品ギャラリー</dt><dd>「作品」に画像と作品名を追加し、ドラッグで並べ替えます。列数、縦横比、画像の切り抜き方も選べます。</dd></div>
+        <div class="row"><dt>作品ギャラリー</dt><dd>「作品」に画像を追加するだけで掲載できます。作品名を省略するとファイル名が表示されます。作品の順番、列数、縦横比、画像の切り抜き方も変更できます。</dd></div>
         <div class="row"><dt>ナビ・トップ・プロフィール</dt><dd>メニューの表示名とリンク先、名前や肩書き、デモリールのURL、連絡先を変更できます。</dd></div>
         <div class="row"><dt>経歴・学歴・ツール</dt><dd>スタジオごとに担当作品や担当内容を追加できます。</dd></div>
         <div class="row"><dt>追加セクション</dt><dd>フッターの手前に見出しを追加し、その下に文章、画像、動画を好きな順に並べられます。</dd></div>
@@ -61,7 +55,7 @@
     <details>
       <summary>初回の GitHub 接続</summary>
       <ol>
-        <li><a href="https://app.pagescms.org/">Pages CMS</a> を開き、サイトのオーナーの GitHub アカウントでサインインします。</li>
+        <li>「編集画面を開く」から Pages CMS に進み、サイトのオーナーの GitHub アカウントでサインインします。</li>
         <li>GitHub のインストール画面で「Only select repositories」を選び、<code>satoshitakazawa.github.io</code> を指定します。</li>
         <li>Pages CMS で同じリポジトリの <code>main</code> を開き、左のメニューから編集したい場所を選びます。</li>
       </ol>
