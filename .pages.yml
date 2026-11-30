@@ -1,7 +1,7 @@
 media:
   input: uploads
   output: /uploads
-  categories: [image]
+  extensions: [jpg, jpeg, apng, png, gif, svg, ico, avif, bmp, tif, tiff, webp, mp4]
 
 content:
   - name: works
@@ -14,13 +14,21 @@ content:
       - { name: unit, label: 作品数の単位, type: string }
       - name: items
         label: 作品
-        description: 上から順にギャラリーに並びます。
+        description: 作品ごとに画像やターンテーブルをまとめて登録できます。上から順にギャラリーに並びます。
         type: object
         list: true
         fields:
-          - { name: image, label: 作品画像, type: image, required: true }
-          - { name: title, label: 作品名, type: string, description: 省略すると画像のファイル名を表示します。 }
-          - { name: alt, label: 画像の説明（代替テキスト）, type: string }
+          - name: files
+            label: 画像・MP4をまとめて追加
+            type: file
+            required: true
+            description: UploadでPCから複数選択できます。登録済みのファイルはSelectで選び、ドラッグで並べ替えます。
+            options:
+              multiple: true
+              unique: true
+              extensions: [jpg, jpeg, png, webp, gif, avif, mp4]
+          - { name: title, label: 作品名, type: string, description: すべてのファイルに共通の作品名です。省略すると各ファイル名を表示します。 }
+          - { name: alt, label: 作品の説明（代替テキスト）, type: string }
           - { name: wide, label: この作品を横に2列分使って表示, type: boolean, default: false }
       - name: columns
         label: デスクトップの列数
@@ -174,7 +182,7 @@ content:
                     - { value: image, label: 画像 }
                     - { value: video, label: 動画 }
               - { name: text, label: 文章の本文, type: text }
-              - { name: image, label: 画像ファイル, type: image }
+              - { name: image, label: 画像ファイル, type: image, options: { categories: [image] } }
               - { name: alt, label: 画像の説明（代替テキスト）, type: string }
               - { name: url, label: 動画のURL（Vimeo・YouTube）, type: string }
               - { name: caption, label: 画像・動画のキャプション, type: string }

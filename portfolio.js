@@ -155,10 +155,56 @@ function sectionHeading(id, title, count, unit, period) {
   );
 }
 
-function titleFromImage(url) {
+function titleFromMedia(url) {
   let name = url.pathname.split('/').pop() || '';
   try { name = decodeURIComponent(name); } catch { /* Keep literal filenames with malformed escapes. */ }
   return name.replace(/\.[^.]*$/, '').replace(/[-_]+/g, ' ').trim() || 'Untitled';
+}
+
+function galleryFiles(item) {
+  // Older content stores one image; new groups store their media in display order.
+  const files = new Map();
+  const legacyImage = safeUrl(item.image);
+  if (legacyImage) files.set(legacyImage.href, legacyImage);
+  const paths = Array.isArray(item.files) ? item.files : [item.files];
+  for (const path of paths) {
+    const url = safeUrl(path);
+    if (url && /\.(?:jpe?g|png|webp|gif|avif|mp4)$/i.test(url.pathname)) files.set(url.href, url);
+  }
+  return files.values();
+}
+
+function galleryTile(item, url, index, viewLabel) {
+  const title = item.title?.trim() || titleFromMedia(url);
+  const description = item.alt?.trim() || title;
+  const tile = element('a', 'tile reveal');
+  tile.classList.toggle('wide', item.wide === true);
+  tile.href = url.href;
+  tile.dataset.img = String(index);
+
+  let preview;
+  if (/\.mp4$/i.test(url.pathname)) {
+    tile.dataset.video = url.href;
+    tile.setAttribute('aria-label', 'Play video: ' + description);
+    preview = element('video');
+    preview.muted = true;
+    preview.playsInline = true;
+    preview.preload = 'metadata';
+    preview.setAttribute('aria-hidden', 'true');
+    const firstFrame = new URL(url.href);
+    if (!firstFrame.hash) firstFrame.hash = 't=0.001';
+    preview.dataset.preview = firstFrame.href;
+    if (!('IntersectionObserver' in window)) preview.src = firstFrame.href;
+  } else {
+    preview = element('img');
+    preview.loading = 'lazy';
+    preview.src = url.href;
+    preview.alt = description;
+  }
+  const label = element('div', 'overlay');
+  label.append(element('span', '', title), element('span', 'view', viewLabel));
+  tile.append(element('span', 'num', padded(index + 1)), preview, label);
+  return tile;
 }
 
 function renderWorks(works) {
@@ -173,21 +219,9 @@ function renderWorks(works) {
   gallery.style.setProperty('--tile-fit', gallery.dataset.fit);
   const tiles = [];
   for (const item of list(works.items)) {
-    const src = safeUrl(item.image);
-    if (!src) continue;
-    const title = (item.title || '').trim() ? item.title : titleFromImage(src);
-    const tile = element('a', 'tile reveal');
-    tile.classList.toggle('wide', item.wide === true);
-    tile.href = src.href;
-    tile.dataset.img = String(tiles.length);
-    const img = element('img');
-    img.loading = 'lazy';
-    img.src = src.href;
-    img.alt = (item.alt || '').trim() ? item.alt : title;
-    const label = element('div', 'overlay');
-    label.append(element('span', '', title), element('span', 'view', works.viewLabel));
-    tile.append(element('span', 'num', padded(tiles.length + 1)), img, label);
-    tiles.push(tile);
+    for (const url of galleryFiles(item)) {
+      tiles.push(galleryTile(item, url, tiles.length, works.viewLabel));
+    }
   }
   gallery.replaceChildren(...tiles);
   sectionHeading('works', works.title, tiles.length, works.unit, works.period);
@@ -280,6 +314,8 @@ const observer = 'IntersectionObserver' in window ? new IntersectionObserver(ent
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     entry.target.classList.add('in');
+    const preview = entry.target.querySelector('video[data-preview]');
+    if (preview) preview.src = preview.dataset.preview;
     observer.unobserve(entry.target);
   }
 }, { threshold: 0, rootMargin: '0px 0px -1px 0px' }) : null;
@@ -296,6 +332,7 @@ const menu = select('#menuOverlay');
 const lightbox = select('#lightbox');
 let returnFocus;
 let activeTile = 0;
+let lightboxVideo = null;
 
 function openDialog(dialog, closeButton) {
   returnFocus = document.activeElement;
@@ -306,21 +343,59 @@ function openDialog(dialog, closeButton) {
 }
 
 function closeDialog(dialog, restore = true) {
+  if (dialog === lightbox) releaseLightboxVideo();
   dialog.classList.remove('open');
   dialog.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   if (restore && returnFocus?.isConnected) returnFocus.focus({preventScroll: true});
 }
 
-function showTile(index) {
+function releaseLightboxVideo() {
+  if (!lightboxVideo) return;
+  lightboxVideo.onerror = null;
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute('src');
+  lightboxVideo.load();
+  lightboxVideo.remove();
+  lightboxVideo = null;
+  lightbox.querySelector('.video-fallback')?.remove();
+}
+
+function showTile(index, playVideo = false) {
   const tiles = select('.gallery').children;
   if (!tiles.length) return;
   activeTile = (index + tiles.length) % tiles.length;
   const tile = tiles[activeTile];
-  const img = tile.querySelector('img');
-  select('#lbImg').src = img.src;
-  select('#lbImg').alt = img.alt;
-  select('#lbTitle').textContent = tile.querySelector('.overlay span').textContent;
+  const title = tile.querySelector('.overlay span').textContent;
+  const photo = select('#lbImg');
+  releaseLightboxVideo();
+  photo.hidden = Boolean(tile.dataset.video);
+  if (tile.dataset.video) {
+    const video = element('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.preload = 'metadata';
+    video.setAttribute('aria-label', title);
+    lightboxVideo = video;
+    const stage = lightbox.querySelector('.stage');
+    video.onerror = () => {
+      if (video !== lightboxVideo || stage.querySelector('.video-fallback')) return;
+      const link = element('a', 'video-fallback', 'Open original MP4 ↗');
+      link.href = tile.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      stage.append(link);
+    };
+    stage.append(video);
+    video.src = tile.dataset.video;
+    if (playVideo) video.play().catch(() => { /* Native controls remain available. */ });
+  } else {
+    const img = tile.querySelector('img');
+    photo.src = img.src;
+    photo.alt = img.alt;
+  }
+  select('#lbTitle').textContent = title;
   select('#lbCredit').textContent = lightboxCredit;
   select('#lbCounter').replaceChildren(element('span', 'accent', padded(activeTile + 1)), ' / ' + padded(tiles.length));
 }
@@ -334,8 +409,8 @@ select('.gallery').addEventListener('click', event => {
   const tile = event.target.closest('a.tile');
   if (!tile || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  showTile(Number(tile.dataset.img));
   openDialog(lightbox, select('#lbClose'));
+  showTile(Number(tile.dataset.img), true);
 });
 select('#lbClose').addEventListener('click', () => closeDialog(lightbox));
 select('#lbPrev').addEventListener('click', () => showTile(activeTile - 1));
@@ -348,12 +423,12 @@ document.addEventListener('keydown', event => {
   if (!dialog) return;
   if (event.key === 'Escape') closeDialog(dialog);
   if (event.key === 'Tab') {
-    const controls = [...dialog.querySelectorAll('button, a[href]')];
+    const controls = [...dialog.querySelectorAll('button, a[href], video[controls]')];
     const first = controls[0], last = controls[controls.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
-  if (dialog === lightbox && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+  if (dialog === lightbox && event.target !== lightboxVideo && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
     event.preventDefault();
     showTile(activeTile + (event.key === 'ArrowLeft' ? -1 : 1));
   }
