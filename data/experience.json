@@ -1,0 +1,183 @@
+{
+  "title": "Experience",
+  "unit": "Studios",
+  "period": "2017 — 2026",
+  "jobs": [
+    {
+      "studio": "Industrial Light & Magic",
+      "role": "Senior Creature Modeler",
+      "dates": "Jan 2025 — Nov 2026",
+      "city": "Vancouver",
+      "films": [
+        {
+          "title": "Avengers: Doomsday",
+          "year": "2026",
+          "work": "hard surface modeling"
+        },
+        {
+          "title": "Unannounced Feature Film",
+          "year": "2027",
+          "work": "creature, hard surface modeling, blendshape, shot sculpting"
+        },
+        {
+          "title": "Unannounced Episodic Project",
+          "year": "2027",
+          "work": "environment modeling"
+        }
+      ]
+    },
+    {
+      "studio": "Framestore",
+      "role": "Senior Creature Modeller",
+      "dates": "Jul 2023 — Jul 2024",
+      "city": "London",
+      "films": [
+        {
+          "title": "Universal Studios Commercial",
+          "year": "2024",
+          "work": "modeling, texturing"
+        },
+        {
+          "title": "The Gorge",
+          "year": "2025",
+          "work": "shot sculpting"
+        },
+        {
+          "title": "Prehistoric Planet, S3",
+          "year": "2025",
+          "work": "creature modeling"
+        }
+      ]
+    },
+    {
+      "studio": "Industrial Light & Magic",
+      "role": "Modeler",
+      "dates": "2022 — 2023",
+      "city": "Vancouver",
+      "films": [
+        {
+          "title": "Aquaman and the Lost Kingdom",
+          "year": "2023",
+          "work": "environment, shot sculpting, blendshape"
+        },
+        {
+          "title": "Ultraman: Rising",
+          "year": "2024",
+          "work": "shot sculpting, blendshape"
+        },
+        {
+          "title": "Skeleton Crew",
+          "year": "2024",
+          "work": "character, hard surface, environment"
+        },
+        {
+          "title": "The Electric State",
+          "year": "2025",
+          "work": "hard surface modeling"
+        }
+      ]
+    },
+    {
+      "studio": "Framestore",
+      "role": "Modeler",
+      "dates": "2020 — 2022",
+      "city": "Montreal",
+      "films": [
+        {
+          "title": "Army of the Dead",
+          "year": "2020",
+          "work": "character, prop, environment"
+        },
+        {
+          "title": "Tom and Jerry",
+          "year": "2021",
+          "work": "shot sculpting"
+        },
+        {
+          "title": "The Suicide Squad",
+          "year": "2021",
+          "work": "character, prop modeling"
+        },
+        {
+          "title": "Spider-Man: No Way Home",
+          "year": "2021",
+          "work": "hard surface modeling"
+        },
+        {
+          "title": "Moonfall",
+          "year": "2022",
+          "work": "character modeling"
+        },
+        {
+          "title": "Fantastic Beasts 3",
+          "year": "2022",
+          "work": "character, prop, blendshape"
+        },
+        {
+          "title": "Slumberland",
+          "year": "2022",
+          "work": "character modeling"
+        },
+        {
+          "title": "His Dark Materials, S3",
+          "year": "2022",
+          "work": "creature, blendshape"
+        }
+      ]
+    },
+    {
+      "studio": "MPC",
+      "role": "Environment Artist",
+      "dates": "2019",
+      "city": "Montreal",
+      "films": [
+        {
+          "title": "Maleficent: Mistress of Evil",
+          "year": "2019",
+          "work": "environment modeling"
+        },
+        {
+          "title": "Godzilla vs. Kong",
+          "year": "2020",
+          "work": "environment, texturing, set dressing"
+        }
+      ]
+    },
+    {
+      "studio": "Hydraulx Visual Effects",
+      "role": "Modeler",
+      "dates": "2017 — 2018",
+      "city": "Vancouver",
+      "films": [
+        {
+          "title": "Rampage",
+          "year": "2018",
+          "work": "prop modeling"
+        },
+        {
+          "title": "The Predator",
+          "year": "2018",
+          "work": "hard surface, concept modeling"
+        },
+        {
+          "title": "Greyhound",
+          "year": "2020",
+          "work": "hard surface modeling"
+        }
+      ]
+    }
+  ],
+  "educationTitle": "Education",
+  "education": [
+    {
+      "school": "Vancouver Institute of Media Arts",
+      "detail": "Game Art & Design Diploma · 2016–17"
+    },
+    {
+      "school": "Tokyo Metropolitan University",
+      "detail": "BA, Arts & Design · 2012–16"
+    }
+  ],
+  "toolkitTitle": "Toolkit",
+  "toolkit": "ZBrush · Maya · Mari · Substance Designer · Substance Painter · Mudbox · Mush3D · Marvelous Designer · XGen · Yeti · Arnold · Redshift · Nuke · Photoshop"
+}

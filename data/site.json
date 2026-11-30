@@ -1,0 +1,57 @@
+{
+  "pageTitle": "Satoshi Takazawa",
+  "brand": "S.TAKAZAWA",
+  "menuLabel": "Menu",
+  "closeLabel": "Close",
+  "menuName": "Satoshi Takazawa",
+  "menuYear": "MMXXVI",
+  "nav": [
+    {
+      "label": "Works",
+      "url": "#works"
+    },
+    {
+      "label": "About",
+      "url": "#about"
+    },
+    {
+      "label": "Contact",
+      "url": "mailto:vfxsatoshi@gmail.com"
+    }
+  ],
+  "heroName": "Satoshi Takazawa",
+  "heroRole": "Creature & Character Modeler",
+  "heroStudios": "ILM · Framestore · MPC",
+  "reelLabel": "Reel",
+  "reelYear": "2026",
+  "reelUrl": "https://vimeo.com/1245017361",
+  "aboutName": "Satoshi Takazawa",
+  "aboutRole": "Creature & Character Modeler",
+  "aboutStudios": "ILM  ·  Framestore  ·  MPC  ·  Hydraulx",
+  "aboutLocations": "Vancouver  /  London  /  Montreal  /  Tokyo",
+  "email": "vfxsatoshi@gmail.com",
+  "socials": [
+    {
+      "label": "ArtStation",
+      "url": "https://www.artstation.com/satoshitakazawa"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/satoshi-takazawa-944aa3140/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/satoshi_tkzw/"
+    },
+    {
+      "label": "IMDb",
+      "url": "https://www.imdb.com/name/nm12921410/"
+    }
+  ],
+  "youtubeChannel": "https://www.youtube.com/@satoshi_VFX",
+  "youtubeVideo": "https://www.youtube.com/playlist?list=UUoOrzAPKHFTghqrc6osAyDw",
+  "youtubeTitle": "YouTube",
+  "footerLeft": "© Satoshi Takazawa",
+  "footerRight": "S.TAKAZAWA / V.04",
+  "lightboxCredit": "S.TAKAZAWA"
+}
