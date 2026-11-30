@@ -9,75 +9,99 @@
   "items": [
     {
       "title": "Rick Owens",
-      "image": "/uploads/rick-owens-01.jpg",
       "alt": "Rick Owens — render",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/rick-owens-01.jpg"
+      ]
     },
     {
       "title": "Rick Owens",
-      "image": "/uploads/rick-owens-02.jpg",
       "alt": "Rick Owens — monochrome",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/rick-owens-02.jpg"
+      ]
     },
     {
       "title": "Rick Owens",
-      "image": "/uploads/rick-owens-03.jpg",
       "alt": "Rick Owens — clay sculpt",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/rick-owens-03.jpg"
+      ]
     },
     {
       "title": "Sharkhound",
-      "image": "/uploads/sharkhound-01.png",
       "alt": "Sharkhound — hero",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/sharkhound-01.png"
+      ]
     },
     {
       "title": "Sharkhound",
-      "image": "/uploads/sharkhound-02.png",
       "alt": "Sharkhound — action",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/sharkhound-02.png"
+      ]
     },
     {
       "title": "Sharkhound",
-      "image": "/uploads/sharkhound-03.png",
       "alt": "Sharkhound — prowl",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/sharkhound-03.png"
+      ]
     },
     {
       "title": "Gargoyle",
-      "image": "/uploads/gargoyle-01.jpg",
       "alt": "Gargoyle — final render",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/gargoyle-01.jpg"
+      ]
     },
     {
       "title": "Gargoyle",
-      "image": "/uploads/gargoyle-02.jpg",
       "alt": "Gargoyle — lighting pass",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/gargoyle-02.jpg"
+      ]
     },
     {
       "title": "Gargoyle",
-      "image": "/uploads/gargoyle-03.jpg",
       "alt": "Gargoyle — clay sculpt",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/gargoyle-03.jpg"
+      ]
     },
     {
       "title": "Giant",
-      "image": "/uploads/giant-01.png",
       "alt": "Giant — final render",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/giant-01.png"
+      ]
     },
     {
       "title": "Giant",
-      "image": "/uploads/giant-02.png",
       "alt": "Giant — lighting pass",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/giant-02.png"
+      ]
     },
     {
       "title": "Giant",
-      "image": "/uploads/giant-03.png",
       "alt": "Giant — clay render",
-      "wide": false
+      "wide": false,
+      "files": [
+        "/uploads/giant-03.png"
+      ]
     }
   ]
 }
