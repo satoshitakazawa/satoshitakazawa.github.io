@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f8f8f7">
+  <title>ポートフォリオの編集 | Satoshi Takazawa</title>
+  <style>
+    @font-face {
+      font-family: Cormorant;
+      src: url("../fonts/f0373aa9-2e0e-491f-9d0d-d09c7df2f0c8.woff2") format("woff2");
+      font-style: normal;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f8f7; color: #181817; font: 1rem/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; }
+    main { width: min(100% - 48px, 860px); margin: 0 auto; padding: clamp(40px, 9vw, 112px) 0 64px; }
+    h1 { margin: 0 0 .36em; font: 400 clamp(4rem, 12vw, 7.5rem)/.94 Cormorant, Georgia, serif; letter-spacing: -.055em; }
+    h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    p { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #175ea8; outline-offset: 4px; }
+    .intro { margin-bottom: 22px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+    .open { display: inline-flex; align-items: center; padding: 11px 20px; background: #181817; color: #fff; font-weight: 600; text-decoration: none; }
+    .open:hover { background: #363635; }
+    section { margin: 44px 0 28px; border-top: 2px solid #181817; padding-top: 20px; }
+    dl { margin: 0; }
+    .row { display: grid; grid-template-columns: minmax(170px, .7fr) 2fr; gap: 10px 24px; padding: 14px 0; border-bottom: 1px solid #d1d1ce; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    details { border-top: 1px solid #545452; padding: 14px 0; }
+    summary { cursor: pointer; width: fit-content; font-weight: 600; }
+    ol { margin: 12px 0 0; padding-left: 1.7em; }
+    li + li { margin-top: 6px; }
+    code { overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      main { width: calc(100% - 36px); }
+      .row { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 lang="en">Portfolio editor</h1>
+    <p class="intro">ポートフォリオの編集には GitHub アカウントを使います。編集画面で「Save」を押すと、変更が公開サイトに反映されます。</p>
+    <nav class="actions" aria-label="サイト管理">
+      <a class="open" href="https://app.pagescms.org/github/satoshitakazawa/satoshitakazawa.github.io/main/">編集画面を開く <span aria-hidden="true">↗</span></a>
+      <a href="../">公開サイトを見る</a>
+    </nav>
+    <section aria-labelledby="edit-areas">
+      <h2 id="edit-areas">編集したい場所</h2>
+      <dl>
+        <div class="row"><dt>作品ギャラリー</dt><dd>「作品」に画像と作品名を追加し、ドラッグで並べ替えます。列数、縦横比、画像の切り抜き方も選べます。</dd></div>
+        <div class="row"><dt>ナビ・トップ・プロフィール</dt><dd>メニューの表示名とリンク先、名前や肩書き、デモリールのURL、連絡先を変更できます。</dd></div>
+        <div class="row"><dt>経歴・学歴・ツール</dt><dd>スタジオごとに担当作品や担当内容を追加できます。</dd></div>
+        <div class="row"><dt>追加セクション</dt><dd>フッターの手前に見出しを追加し、その下に文章、画像、動画を好きな順に並べられます。</dd></div>
+      </dl>
+    </section>
+    <details>
+      <summary>初回の GitHub 接続</summary>
+      <ol>
+        <li><a href="https://app.pagescms.org/">Pages CMS</a> を開き、サイトのオーナーの GitHub アカウントでサインインします。</li>
+        <li>GitHub のインストール画面で「Only select repositories」を選び、<code>satoshitakazawa.github.io</code> を指定します。</li>
+        <li>Pages CMS で同じリポジトリの <code>main</code> を開き、左のメニューから編集したい場所を選びます。</li>
+      </ol>
+    </details>
+  </main>
+</body>
+</html>
