@@ -1,31 +1,7 @@
 media:
-  - name: images
-    label: 画像ライブラリ
-    input: uploads
-    output: /uploads
-    categories: [image]
-    rename: safe
-
-settings:
-  content:
-    merge: true
-
-components:
-  link:
-    type: object
-    list:
-      collapsible: { collapsed: true, summary: '{label}' }
-    fields:
-      - { name: label, label: 表示名, type: string, required: true }
-      - { name: url, label: リンク先, type: string, required: true }
-  image:
-    type: image
-    label: 画像
-    required: true
-    options: { media: images }
-  alt:
-    type: string
-    label: 画像の説明（代替テキスト）
+  input: uploads
+  output: /uploads
+  categories: [image]
 
 content:
   - name: works
@@ -40,12 +16,11 @@ content:
         label: 作品
         description: 上から順にギャラリーに並びます。
         type: object
-        list:
-          collapsible: { collapsed: true, summary: '{index}. {title} · {alt}' }
+        list: true
         fields:
-          - { name: title, label: 作品名, type: string, required: true }
-          - { name: image, component: image }
-          - { name: alt, component: alt }
+          - { name: image, label: 作品画像, type: image, required: true }
+          - { name: title, label: 作品名, type: string, description: 省略すると画像のファイル名を表示します。 }
+          - { name: alt, label: 画像の説明（代替テキスト）, type: string }
           - { name: wide, label: この作品を横に2列分使って表示, type: boolean, default: false }
       - name: columns
         label: デスクトップの列数
@@ -84,8 +59,12 @@ content:
     fields:
       - name: nav
         label: メニューのリンク
-        component: link
+        type: object
+        list: true
         description: 'リンク先には #works、#credits、#about、追加セクションの #ID、メールリンク、または外部URLを指定できます。'
+        fields:
+          - { name: label, label: 表示名, type: string, required: true }
+          - { name: url, label: リンク先, type: string, required: true }
       - { name: pageTitle, label: ブラウザータブのタイトル, type: string }
       - { name: brand, label: ナビゲーションのブランド名, type: string }
       - { name: menuLabel, label: メニューを開くボタン, type: string }
@@ -106,7 +85,13 @@ content:
       - { name: aboutStudios, label: プロフィールのスタジオ名, type: string }
       - { name: aboutLocations, label: プロフィールの拠点, type: string }
       - { name: email, label: 連絡先メールアドレス, type: string }
-      - { name: socials, label: プロフィールの外部リンク, component: link }
+      - name: socials
+        label: プロフィールの外部リンク
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 表示名, type: string, required: true }
+          - { name: url, label: リンク先, type: string, required: true }
       - { name: youtubeChannel, label: YouTube チャンネルのURL, type: string }
       - { name: youtubeTitle, label: YouTube の見出し, type: string }
       - name: youtubeVideo
@@ -128,8 +113,7 @@ content:
       - name: jobs
         label: 職歴
         type: object
-        list:
-          collapsible: { collapsed: true, summary: '{studio} · {dates}' }
+        list: true
         fields:
           - { name: studio, label: スタジオ名, type: string, required: true }
           - { name: role, label: 役職, type: string }
@@ -138,8 +122,7 @@ content:
           - name: films
             label: 担当作品
             type: object
-            list:
-              collapsible: { collapsed: true, summary: '{title}' }
+            list: true
             fields:
               - { name: title, label: 作品名, type: string, required: true }
               - { name: year, label: 年, type: string }
@@ -148,8 +131,7 @@ content:
       - name: education
         label: 学歴
         type: object
-        list:
-          collapsible: { collapsed: true, summary: '{school}' }
+        list: true
         fields:
           - { name: school, label: 学校名, type: string, required: true }
           - { name: detail, label: コース・学位・在籍期間, type: string }
@@ -165,8 +147,7 @@ content:
         label: ページ下部のセクション
         description: ここで並べた順に、フッターの手前に表示します。
         type: object
-        list:
-          collapsible: { collapsed: true, summary: '{title}' }
+        list: true
         fields:
           - { name: title, label: セクションの見出し, type: string, required: true }
           - name: anchor
@@ -178,23 +159,22 @@ content:
               message: 半角英小文字で始め、英小文字・数字・ハイフンで入力してください。
           - name: blocks
             label: 内容
-            description: 文章・画像・動画を組み合わせ、見せたい順に並べます。
-            type: block
-            blockKey: type
+            description: 種類を選び、それに対応する欄に入力します。上から順に表示します。
+            type: object
             list: true
-            blocks:
-              - name: text
-                label: 文章
-                fields:
-                  - { name: text, label: 本文, type: text, required: true }
-              - name: image
-                label: 画像
-                fields:
-                  - { name: image, component: image }
-                  - { name: alt, component: alt }
-                  - { name: caption, label: キャプション, type: string }
-              - name: video
-                label: 動画
-                fields:
-                  - { name: url, label: Vimeo または YouTube の動画URL, type: string, required: true }
-                  - { name: caption, label: キャプション, type: string }
+            fields:
+              - name: type
+                label: 種類
+                type: select
+                required: true
+                default: text
+                options:
+                  values:
+                    - { value: text, label: 文章 }
+                    - { value: image, label: 画像 }
+                    - { value: video, label: 動画 }
+              - { name: text, label: 文章の本文, type: text }
+              - { name: image, label: 画像ファイル, type: image }
+              - { name: alt, label: 画像の説明（代替テキスト）, type: string }
+              - { name: url, label: 動画のURL（Vimeo・YouTube）, type: string }
+              - { name: caption, label: 画像・動画のキャプション, type: string }

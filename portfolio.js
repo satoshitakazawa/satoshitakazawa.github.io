@@ -155,6 +155,12 @@ function sectionHeading(id, title, count, unit, period) {
   );
 }
 
+function titleFromImage(url) {
+  let name = url.pathname.split('/').pop() || '';
+  try { name = decodeURIComponent(name); } catch { /* Keep literal filenames with malformed escapes. */ }
+  return name.replace(/\.[^.]*$/, '').replace(/[-_]+/g, ' ').trim() || 'Untitled';
+}
+
 function renderWorks(works) {
   const gallery = select('.gallery');
   const columns = ['1', '2', '3', '4'].includes(String(works.columns)) ? Number(works.columns) : 3;
@@ -169,6 +175,7 @@ function renderWorks(works) {
   for (const item of list(works.items)) {
     const src = safeUrl(item.image);
     if (!src) continue;
+    const title = (item.title || '').trim() ? item.title : titleFromImage(src);
     const tile = element('a', 'tile reveal');
     tile.classList.toggle('wide', item.wide === true);
     tile.href = src.href;
@@ -176,9 +183,9 @@ function renderWorks(works) {
     const img = element('img');
     img.loading = 'lazy';
     img.src = src.href;
-    img.alt = item.alt || item.title || '';
+    img.alt = (item.alt || '').trim() ? item.alt : title;
     const label = element('div', 'overlay');
-    label.append(element('span', '', item.title), element('span', 'view', works.viewLabel));
+    label.append(element('span', '', title), element('span', 'view', works.viewLabel));
     tile.append(element('span', 'num', padded(tiles.length + 1)), img, label);
     tiles.push(tile);
   }
